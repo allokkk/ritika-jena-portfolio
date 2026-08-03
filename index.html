@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ritika Jena — Project & Program Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  :root{
+    --paper:#FFFBF5;
+    --paper-2:#FFF3E4;
+    --ink:#181227;
+    --ink-soft:#4A4560;
+    --coral:#FF6B54;
+    --coral-deep:#E14F3B;
+    --amber:#FFB238;
+    --teal:#159C8E;
+    --violet:#6C5CE7;
+    --line:rgba(24,18,39,0.10);
+    --line-strong:rgba(24,18,39,0.16);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:10px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'IBM Plex Sans',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-weight:500;
+    color:var(--coral-deep);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px;height:2px;
+    background:var(--coral);
+    display:inline-block;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 2rem;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,251,245,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1rem 2rem;
+  }
+  .nav-mark{
+    font-family:'Fraunces',serif;
+    font-weight:600;font-size:1.15rem;
+  }
+  .nav-mark span{color:var(--coral-deep);}
+  .nav-links{display:flex;gap:2rem;font-size:0.9rem;font-weight:500;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s;}
+  .nav-links a:hover{color:var(--coral-deep);}
+  .nav-cta{
+    font-size:0.85rem;font-weight:600;
+    background:var(--ink);color:var(--paper);
+    padding:0.55rem 1.3rem;border-radius:40px;
+    text-decoration:none;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--coral-deep);}
+  .nav-contact{display:flex;align-items:center;gap:0.9rem;}
+  .nav-contact a:not(.nav-cta){
+    color:var(--ink-soft);font-size:1.05rem;text-decoration:none;transition:color .2s;
+  }
+  .nav-contact a:not(.nav-cta):hover{color:var(--coral-deep);}
+  @media(max-width:760px){.nav-links{display:none;}}
+  @media(max-width:480px){
+    .nav-contact a:not(.nav-cta){display:none;}
+    .nav-cta{padding:0.5rem 1.1rem;font-size:0.8rem;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:4.5rem 0 3rem;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;top:-140px;right:-160px;
+    width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--amber), transparent 70%);
+    opacity:0.35;
+    z-index:0;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;
+    gap:3rem;align-items:center;
+    position:relative;z-index:1;
+  }
+  .hero h1{
+    font-size:3.4rem;font-weight:600;line-height:1.05;margin:1rem 0 1.1rem;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--coral-deep);
+  }
+  .hero p.lede{
+    font-size:1.12rem;color:var(--ink-soft);max-width:46ch;margin-bottom:1.8rem;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:0.8rem;margin-bottom:2rem;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.55rem;
+    padding:0.75rem 1.5rem;border-radius:40px;
+    font-weight:600;font-size:0.92rem;text-decoration:none;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary{background:var(--ink);color:var(--paper);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(24,18,39,0.22);}
+  .btn-outline{border:1.5px solid var(--line-strong);color:var(--ink);}
+  .btn-outline:hover{border-color:var(--coral-deep);color:var(--coral-deep);transform:translateY(-2px);}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:1.4rem;
+    font-size:0.88rem;color:var(--ink-soft);font-weight:500;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:0.5rem;}
+  .hero-meta i{color:var(--teal);}
+
+  .hero-photo{
+    position:relative;display:flex;justify-content:center;
+  }
+  .hero-photo .frame{
+    width:290px;height:340px;border-radius:36px;
+    overflow:hidden;position:relative;
+    box-shadow:0 30px 60px -20px rgba(24,18,39,0.35);
+    border:6px solid var(--paper);
+    outline:2px solid var(--line-strong);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-photo .tag{
+    position:absolute;bottom:-18px;left:-28px;
+    background:var(--teal);color:#fff;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;font-weight:500;
+    padding:0.6rem 1rem;border-radius:14px;
+    box-shadow:0 12px 24px rgba(21,156,142,0.35);
+  }
+  .hero-photo .tag2{
+    position:absolute;top:-16px;right:-22px;
+    background:var(--violet);color:#fff;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;font-weight:500;
+    padding:0.6rem 1rem;border-radius:14px;
+    box-shadow:0 12px 24px rgba(108,92,231,0.35);
+  }
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;text-align:center;}
+    .hero h1{font-size:2.4rem;}
+    .hero p.lede{margin-left:auto;margin-right:auto;}
+    .hero-actions,.hero-meta{justify-content:center;}
+    .hero-photo{order:-1;margin-bottom:1rem;}
+  }
+
+  /* ===== STATS STRIP ===== */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:1rem;margin:3rem 0 4rem;
+  }
+  .stat-card{
+    border-radius:var(--radius-md);
+    padding:1.5rem 1.3rem;
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .stat-card h3{
+    font-size:2.1rem;font-weight:600;color:#fff;line-height:1;
+  }
+  .stat-card p{
+    font-size:0.85rem;margin-top:0.5rem;color:rgba(255,255,255,0.9);font-weight:500;
+  }
+  .stat-card:nth-child(1){background:linear-gradient(150deg,var(--coral),var(--coral-deep));}
+  .stat-card:nth-child(2){background:linear-gradient(150deg,#2FB6A8,var(--teal));}
+  .stat-card:nth-child(3){background:linear-gradient(150deg,#8A7CF0,var(--violet));}
+  .stat-card:nth-child(4){background:linear-gradient(150deg,#FFC768,var(--amber));color:var(--ink);}
+  .stat-card:nth-child(4) h3,.stat-card:nth-child(4) p{color:var(--ink);}
+  @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);}}
+
+  /* ===== SECTION HEADERS ===== */
+  section{padding:2.5rem 0;}
+  .section-head{margin-bottom:2rem;}
+  .section-head h2{font-size:1.9rem;font-weight:600;margin-top:0.5rem;}
+
+  /* ===== COMPETENCIES ===== */
+  .comp-grid{
+    display:flex;flex-wrap:wrap;gap:0.7rem;
+  }
+  .comp-grid li{
+    list-style:none;
+    padding:0.55rem 1.2rem;border-radius:40px;
+    font-size:0.88rem;font-weight:600;
+    border:1.5px solid var(--line-strong);
+  }
+  .comp-grid li:nth-child(4n+1){border-color:var(--coral);color:var(--coral-deep);}
+  .comp-grid li:nth-child(4n+2){border-color:var(--teal);color:var(--teal);}
+  .comp-grid li:nth-child(4n+3){border-color:var(--violet);color:var(--violet);}
+  .comp-grid li:nth-child(4n+4){border-color:var(--amber);color:#B67A00;}
+
+  /* ===== SIGNATURE: WORKFLOW BAR ===== */
+  .workflow{
+    background:var(--ink);
+    border-radius:var(--radius-lg);
+    padding:2.6rem 2.4rem;
+    color:var(--paper);
+    margin:2rem 0 3rem;
+  }
+  .workflow .section-head h2{color:var(--paper);}
+  .workflow .section-head .eyebrow{color:var(--amber);}
+  .workflow .section-head .eyebrow::before{background:var(--amber);}
+  .workflow p.wf-lede{color:rgba(255,251,245,0.72);max-width:60ch;margin-bottom:2.2rem;font-size:0.98rem;}
+
+  .wf-text-row{display:flex;align-items:center;gap:1.6rem;}
+  .wf-text-block{flex:1;}
+  .wf-tag{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem;letter-spacing:0.06em;text-transform:uppercase;
+    background:rgba(255,251,245,0.1);color:var(--coral);
+    padding:0.3rem 0.8rem;border-radius:20px;margin-bottom:0.7rem;
+  }
+  .wf-tag-alt{color:var(--teal);}
+  .wf-text-block h3{color:var(--paper);font-size:1.6rem;font-weight:600;margin-bottom:0.5rem;}
+  .wf-text-block p{color:rgba(255,251,245,0.72);font-size:0.94rem;max-width:34ch;}
+  .wf-arrow{color:var(--amber);font-size:1.4rem;}
+  @media(max-width:700px){
+    .wf-text-row{flex-direction:column;align-items:flex-start;}
+    .wf-arrow{transform:rotate(90deg);}
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .exp-item{
+    border-left:3px solid var(--line-strong);
+    padding:0.2rem 0 1.9rem 1.6rem;
+    position:relative;
+    margin-left:0.4rem;
+  }
+  .exp-item::before{
+    content:'';position:absolute;left:-8px;top:6px;
+    width:14px;height:14px;border-radius:50%;
+    background:var(--paper);border:3px solid var(--coral-deep);
+  }
+  .exp-item:nth-child(2)::before{border-color:var(--teal);}
+  .exp-item:nth-child(3)::before{border-color:var(--violet);}
+  .exp-item:nth-child(4)::before{border-color:var(--amber);}
+  .exp-item:nth-child(5)::before{border-color:var(--coral);}
+  .exp-item:last-of-type{border-left:3px solid transparent;padding-bottom:0;}
+
+  .exp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0.5rem;margin-bottom:0.4rem;}
+  .exp-head h3{font-size:1.18rem;font-weight:600;}
+  .exp-head .co{color:var(--coral-deep);font-weight:600;font-family:'IBM Plex Sans',sans-serif;font-size:1rem;}
+  .exp-head .date{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    color:var(--ink-soft);background:var(--paper-2);
+    padding:0.25rem 0.7rem;border-radius:20px;white-space:nowrap;
+  }
+  .exp-item ul{padding-left:1.2rem;margin-top:0.5rem;}
+  .exp-item li{color:var(--ink-soft);margin-bottom:0.4rem;font-size:0.96rem;}
+  .early-career{
+    font-size:0.9rem;color:var(--ink-soft);margin-left:2rem;
+    padding-top:0.4rem;
+  }
+  .early-career b{color:var(--ink);}
+
+  /* ===== TWO COLUMN ===== */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr;gap:2rem;}}
+  .edu-item{
+    background:var(--paper-2);border-radius:var(--radius-md);
+    padding:1.2rem 1.4rem;margin-bottom:1rem;
+    border-left:4px solid var(--violet);
+  }
+  .edu-item:nth-child(2){border-left-color:var(--teal);}
+  .edu-item h4{font-size:1.02rem;font-weight:600;}
+  .edu-item .meta{color:var(--ink-soft);font-size:0.88rem;margin-top:0.2rem;}
+
+  .tech-category{margin-bottom:1.4rem;}
+  .tech-category h4{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    text-transform:uppercase;letter-spacing:0.08em;
+    color:var(--ink-soft);margin-bottom:0.6rem;font-weight:600;
+  }
+  .tech-list{display:flex;flex-wrap:wrap;gap:0.5rem;list-style:none;}
+  .tech-list li{
+    font-size:0.85rem;font-weight:500;
+    background:var(--paper-2);padding:0.4rem 0.9rem;border-radius:8px;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer-cta{
+    text-align:center;background:linear-gradient(160deg,var(--violet),var(--coral-deep));
+    border-radius:var(--radius-lg);
+    padding:3rem 1.5rem;margin:3rem 0 2rem;color:#fff;
+  }
+  .footer-cta h2{color:#fff;font-size:1.9rem;margin-bottom:0.6rem;}
+  .footer-cta p{color:rgba(255,255,255,0.85);max-width:44ch;margin:0 auto 1.6rem;}
+  .footer-cta .btn-primary{background:#fff;color:var(--ink);}
+  .footer-cta .btn-primary:hover{background:var(--amber);color:var(--ink);}
+  footer.credits{
+    text-align:center;font-size:0.8rem;color:var(--ink-soft);
+    padding-bottom:2.5rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-mark">Ritika Jena<span>.</span></div>
+    <div class="nav-links">
+      <a href="#work">Experience</a>
+      <a href="#workflow">Impact</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+    <div class="nav-contact">
+      <a href="tel:+13127316917" title="Call"><i class="fas fa-phone"></i></a>
+      <a href="https://www.linkedin.com/in/ritika-jena" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a class="nav-cta" href="mailto:ritika.jena08@gmail.com">Get in touch</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Program &amp; Campaign Management</div>
+      <h1>Turning campaign<br/>chaos into <em>calendar.</em></h1>
+      <p class="lede">Project Manager II at AbbVie leading email and digital campaign delivery end-to-end — the connective tissue between marketing stakeholders, production teams, and development partners.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:ritika.jena08@gmail.com"><i class="fas fa-envelope"></i> Email me</a>
+        <a class="btn btn-outline" href="https://www.linkedin.com/in/ritika-jena" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a class="btn btn-outline" href="tel:+13127316917"><i class="fas fa-phone"></i> +1 (312) 731-6917</a>
+      </div>
+      <div class="hero-meta">
+        <span><i class="fas fa-location-dot"></i> Chicago, IL</span>
+        <span><i class="fas fa-briefcase"></i> 5+ years in program management</span>
+        <span><i class="fas fa-signal"></i> Open to new opportunities</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="frame"><img src="ritika_jena.jpeg" alt="Ritika Jena headshot" /></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="stats">
+    <div class="stat-card">
+      <h3>30%</h3>
+      <p>Faster campaign delivery — 10 days cut to 7</p>
+    </div>
+    <div class="stat-card">
+      <h3>50+</h3>
+      <p>External production partners coordinated</p>
+    </div>
+    <div class="stat-card">
+      <h3>1M+</h3>
+      <p>Audience reached across global campaigns</p>
+    </div>
+    <div class="stat-card">
+      <h3>690K+</h3>
+      <p>Subscriber base grown through KPI-driven strategy</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <div class="eyebrow">What she brings</div>
+      <h2>Core competencies</h2>
+    </div>
+    <ul class="comp-grid">
+      <li>Email Campaign Program Management</li>
+      <li>Cross-Functional Coordination</li>
+      <li>Vendor &amp; Offshore Team Management</li>
+      <li>HTML/CSS &amp; QA</li>
+      <li>HubSpot &amp; Marketing Automation</li>
+      <li>Estimation &amp; Approval Management</li>
+      <li>Stakeholder &amp; Client Advisory</li>
+      <li>Data Analysis &amp; Reporting</li>
+      <li>Process Improvement &amp; Risk Escalation</li>
+    </ul>
+  </section>
+
+  <section id="workflow">
+    <div class="workflow">
+      <div class="section-head">
+        <div class="eyebrow">Signature win</div>
+        <h2>Redesigned the campaign production workflow</h2>
+      </div>
+      <p class="wf-lede">On the BOTOX Content Catalyst Pilot Email program, Ritika re-mapped intake, cross-team approvals, production, and archiving — without compromising quality.</p>
+
+      <div class="wf-text-row">
+        <div class="wf-text-block">
+          <span class="wf-tag">Before</span>
+          <h3>10-day cycle</h3>
+          <p>Intake, approvals, production, and archiving handled as separate, loosely-coordinated steps.</p>
+        </div>
+        <div class="wf-arrow"><i class="fas fa-arrow-right"></i></div>
+        <div class="wf-text-block">
+          <span class="wf-tag wf-tag-alt">After</span>
+          <h3>7-day cycle</h3>
+          <p>A single redesigned intake-to-archive workflow with clear owners at each handoff — 30% faster, same quality bar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="section-head">
+      <div class="eyebrow">Career path</div>
+      <h2>Professional experience</h2>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <h3>Project Manager II <span class="co">— AbbVie, Chicago, IL</span></h3>
+        <span class="date">02/2023 – Present</span>
+      </div>
+      <ul>
+        <li>Connective link between marketing stakeholders and production/agency partners, managing 100–150 concurrent digital and email projects end-to-end — scope, budget, timeline, and quality.</li>
+        <li>Redesigned the end-to-end campaign production workflow, cutting delivery time 30% (10 days to 7 days) on the BOTOX Content Catalyst Pilot Email program.</li>
+        <li>Prepares project estimates and timelines with Digital Manager and Digital Account Manager, aligning resourcing with a $10k annual campaign budget.</li>
+        <li>Leads cross-functional negotiations across internal teams and agency partners to resolve scope and resourcing conflicts.</li>
+        <li>Escalates risks and delivers consistent status reporting across 30 active initiatives.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <h3>Sr. Marketing Analyst <span class="co">— Consolidated Hospitality Supplies</span></h3>
+        <span class="date">04/2022 – 08/2022</span>
+      </div>
+      <ul>
+        <li>Analyzed ROI and performance across marketing channels, translating trends into recommendations adopted by the marketing team.</li>
+        <li>Built executive-ready dashboards presented directly to sales, merchandising, suppliers, and senior leadership.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <h3>Marketing Project Manager <span class="co">— Avnet Inc., Chicago, IL</span></h3>
+        <span class="date">01/2022 – 04/2022</span>
+      </div>
+      <ul>
+        <li>Managed campaigns across Electromechanical and Interconnect segments in North America, coordinating 50+ suppliers and external partners.</li>
+        <li>Directed multi-channel budgets of $15k–20k spanning email automation, social, and online advertising.</li>
+        <li>Ran post-launch performance analysis against traffic and conversion goals, adjusting strategy from data insights.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <h3>Sr. Digital Marketing Specialist <span class="co">— Avnet Inc., Chicago, IL</span></h3>
+        <span class="date">12/2020 – 12/2021</span>
+      </div>
+      <ul>
+        <li>Implemented HubSpot marketing automation for lead generation and email campaigns, cutting manual workload 10%.</li>
+        <li>Directed multi-channel campaigns reaching 1M+ followers across regional and global markets.</li>
+        <li>Surpassed annual campaign growth targets by 12% and 15% in two consecutive years.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-head">
+        <h3>Digital Marketing Specialist <span class="co">— Avnet Inc., Chicago, IL</span></h3>
+        <span class="date">11/2018 – 12/2020</span>
+      </div>
+      <ul>
+        <li>Grew YouTube subscriber base 20% (to 690K+) and monthly channel revenue 30% via a data-driven, KPI-based strategy.</li>
+        <li>Increased e-commerce revenue 10% through campaigns planned around behavioral and performance insights.</li>
+      </ul>
+      <p class="early-career"><b>Early career:</b> Digital Marketing Analyst, Pyroweb, Chicago (05/2017–10/2018) · Technical Operations Analyst, IBM Pvt. Ltd., India (05/2015–10/2016)</p>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="two-col">
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">Foundation</div>
+          <h2>Education</h2>
+        </div>
+        <div class="edu-item">
+          <h4>MS, Marketing Analytics</h4>
+          <p class="meta">Illinois Institute of Technology, Stuart School of Business — Chicago, IL · 2018 · GPA 3.72/4</p>
+        </div>
+        <div class="edu-item">
+          <h4>B.Tech, Electronics &amp; Communication Engineering</h4>
+          <p class="meta">Jaypee Institute of Information Technology, India · 2015 · GPA 3.5/4</p>
+        </div>
+      </div>
+      <div>
+        <div class="section-head">
+          <div class="eyebrow">Toolkit</div>
+          <h2>Technical proficiencies</h2>
+        </div>
+        <div class="tech-category">
+          <h4>Email &amp; Marketing Technology</h4>
+          <ul class="tech-list"><li>HubSpot</li><li>HTML</li><li>CSS</li></ul>
+        </div>
+        <div class="tech-category">
+          <h4>Project Management Tools</h4>
+          <ul class="tech-list"><li>Mavenlink</li><li>Adobe Workfront</li><li>Veeva Submission</li><li>SmartSheet</li><li>Miro</li></ul>
+        </div>
+        <div class="tech-category">
+          <h4>Data &amp; Analytics</h4>
+          <ul class="tech-list"><li>SQL</li><li>Tableau</li><li>SAS</li><li>SPSS Modeling</li><li>Google Analytics</li><li>Adobe Analytics</li><li>SAP BI</li><li>Spreadsheet Modeling</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <h2>Open to new opportunities</h2>
+    <p>Looking to bring workflow redesign, vendor orchestration, and data-driven campaign delivery to your next Project or Program Management role.</p>
+    <a class="btn btn-primary" href="mailto:ritika.jena08@gmail.com"><i class="fas fa-envelope"></i> Get in touch</a>
+  </div>
+
+</div>
+
+<footer class="credits">Ritika Jena · Chicago, IL · ritika.jena08@gmail.com</footer>
+
+</body>
+</html>
